@@ -1,0 +1,21 @@
+# Simulate a Steam Deck software environment in a quadlet. The Deck is x86_64 (AMD APU) — NO
+# translation, runs natively. Games on the Deck run inside the Steam Runtime "sniper" container;
+# this is that exact runtime with the Deck display profile (1280x800). No OLED/HDR tuning.
+# Exec in:  podman exec -it systemd-steamdeck bash
+[Unit]
+Description=Steam Deck env (Steam Runtime sniper, x86_64, 1280x800)
+
+[Container]
+Image=registry.gitlab.steamos.cloud/steamrt/sniper/platform:latest
+Environment=SteamDeck=1
+Environment=SteamGamepadUI=1
+Environment=STEAM_DISPLAY_WIDTH=1280
+Environment=STEAM_DISPLAY_HEIGHT=800
+Exec=sleep infinity
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target
